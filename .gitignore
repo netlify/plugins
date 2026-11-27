@@ -4,7 +4,6 @@ npm-debug.log
 node_modules
 /core
 .eslintcache
-.npmrc
 .yarn-error.log
 /coverage
 /build
