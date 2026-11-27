@@ -3,14 +3,20 @@ on:
   repository_dispatch:
     # sync_cms_to_repo is a bespoke type created for use with the CMS Webhook
     types: [sync_cms_to_repo]
+permissions: {}
 jobs:
   sync-to-repo:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed by git push in bin/sync_cms_to_repo.sh
     steps:
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # bin/sync_cms_to_repo.sh pushes with the checkout credentials
+          persist-credentials: true
       - name: Using Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '*'
           cache: 'npm'
@@ -22,11 +28,14 @@ jobs:
           git config user.name 'token-generator-app[bot]'
           git config user.email '82042599+token-generator-app[bot]@users.noreply.github.com'
       - name: Generate GitHub token
-        uses: navikt/github-app-token-generator@v1.2.1
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: get-token
         with:
           private-key: ${{ secrets.TOKENS_PRIVATE_KEY }}
           app-id: ${{ secrets.TOKENS_APP_ID }}
+          # needed by gh pr create in bin/sync_cms_to_repo.sh
+          permission-contents: read
+          permission-pull-requests: write
       - name: Sync CMS to repo
         env:
           GITHUB_TOKEN: ${{ steps.get-token.outputs.token }}

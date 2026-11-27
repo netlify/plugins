@@ -1,5 +1,5 @@
 {
-  extends: ["github>netlify/renovate-config:esm"],
+  extends: ["github>netlify/renovate-config:esm", "helpers:pinGitHubActionDigests"],
   ignorePresets: [":prHourlyLimit2"],
   semanticCommits: "enabled",
   dependencyDashboard: true,
