@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "functions/npm-diff/index.js!",
+    "bin/sync_cms_to_plugins_repo.js",
+    ".eslintrc.cjs",
+    "commitlint.config.cjs"
+  ],
+  "ignoreBinaries": ["eslint", "prettier", "run-s"],
+  "ignoreDependencies": ["eslint-formatter-codeframe"],
+  "rules": {
+    "files": "warn",
+    "exports": "warn",
+    "types": "warn",
+    "nsExports": "warn",
+    "nsTypes": "warn",
+    "enumMembers": "warn",
+    "namespaceMembers": "warn",
+    "duplicates": "warn"
+  }
+}
