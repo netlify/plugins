@@ -6,6 +6,9 @@ on:
       - main
       - chore/fossa-workflow
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: bash
@@ -15,11 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Download fossa cli
         run: |-
           mkdir -p $HOME/.local/bin
-          curl https://raw.githubusercontent.com/fossas/fossa-cli/master/install.sh | bash -s -- -b $HOME/.local/bin
+          # install.sh pinned to the fossa-cli v3.21.1 commit; it installs the v1 CLI, pinned to v1.1.10
+          curl -sSf https://raw.githubusercontent.com/fossas/fossa-cli/5b098e66460679b26f5dc49c8b8af617864502fa/install.sh | bash -s -- -b $HOME/.local/bin v1.1.10
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Fossa init
