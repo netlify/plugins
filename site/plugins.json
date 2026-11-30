@@ -1054,7 +1054,7 @@
   },
   {
     "author": "Integrallis",
-    "description": "Audit built HTML for 280+ technical SEO & AI-crawler checks and fail Netlify deploys on regressions.",
+    "description": "Audit built HTML for 280+ technical SEO & AI-crawler checks. Fails Netlify deploys on regressions when the failOn input is set.",
     "name": "RankCLI SEO Gate",
     "package": "netlify-plugin-rankcli",
     "repo": "https://github.com/integrallis/rankcli",
