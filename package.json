@@ -31,6 +31,10 @@
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netlify/plugins.git"
+  },
   "devDependencies": {
     "@netlify/eslint-config-node": "^7.0.1",
     "ava": "^6.0.0",
