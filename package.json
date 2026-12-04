@@ -21,6 +21,7 @@
     "format:check-fix:prettier": "run-e format:check:prettier format:fix:prettier",
     "format:check:prettier": "prettier --check --ignore-path .gitignore --loglevel=warn \"{functions,test,.github}/**/*.{cjs,mjs,js,md,yml,json,html}\" \"*.{cjs,mjs,js,yml,json,html}\" \".*.{cjs,mjs,js,yml,json,html}\" \"!package-lock.json\"",
     "format:fix:prettier": "prettier --write --ignore-path .gitignore --loglevel=warn \"{functions,test,.github}/**/*.{cjs,mjs,js,md,yml,json,html}\" \"*.{cjs,mjs,js,yml,json,html}\" \".*.{cjs,mjs,js,yml,json,html}\" \"!package-lock.json\"",
+    "knip": "knip",
     "test:dev": "ava",
     "test:ci": "c8 -r lcovonly -r text -r json ava"
   },
@@ -38,6 +39,7 @@
     "got": "^11.8.0",
     "husky": "^8.0.0",
     "is-plain-obj": "^4.0.0",
+    "knip": "^6.48.0",
     "node-fetch": "^3.1.1",
     "normalize-node-version": "^14.0.0",
     "pacote": "^13.0.0",
