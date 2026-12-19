@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.81.17](https://github.com/netlify/plugins/compare/v6.81.16...v6.81.17) (2026-12-19)
+
+
+### Bug Fixes
+
+* update plugin-nextjs to 5.16.11 ([#1527](https://github.com/netlify/plugins/issues/1527)) ([14cc872](https://github.com/netlify/plugins/commit/14cc87284735750e44619dd554f0a0c7adbaec2e))
+* update plugin-nextjs to 5.16.12 ([#1531](https://github.com/netlify/plugins/issues/1531)) ([21c2b48](https://github.com/netlify/plugins/commit/21c2b484f252257e661a783a156e93911c9ed119))
+
 ## [6.81.16](https://github.com/netlify/plugins/compare/v6.81.15...v6.81.16) (2026-12-04)
 
 
