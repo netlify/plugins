@@ -3,4 +3,44 @@
   ignorePresets: [":prHourlyLimit2"],
   semanticCommits: "enabled",
   dependencyDashboard: true,
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^site/plugins\\.json$/"],
+      matchStrings: [
+        '"package": "(?<depName>@netlify/plugin-nextjs)",\\s*"repo": "[^"]+",\\s*"version": "(?<currentValue>[^"]+)"',
+      ],
+      datasourceTemplate: "npm",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^site/plugins\\.json$/"],
+      matchStrings: [
+        '\\{\\s*"version": "(?<currentValue>[^"]+)",\\s*"overridePinnedVersion": ">=4\\.0\\.0",\\s*"nodeVersion": ">=18\\.0\\.0",\\s*"siteDependencies": \\{\\s*"next": ">=13\\.5\\.0"',
+      ],
+      depNameTemplate: "@netlify/plugin-nextjs",
+      datasourceTemplate: "npm",
+    },
+  ],
+  packageRules: [
+    {
+      matchDatasources: ["npm"],
+      matchPackageNames: ["@netlify/plugin-nextjs"],
+      matchManagers: ["custom.jsonata"],
+      semanticCommitType: "fix",
+      semanticCommitScope: null,
+      commitMessageAction: "update",
+      commitMessageTopic: "plugin-nextjs",
+      commitMessageExtra: "to {{newVersion}}",
+      schedule: null,
+      minimumReleaseAge: null,
+      automerge: false,
+    },
+    {
+      matchManagers: ["custom.jsonata"],
+      matchPackageNames: ["@netlify/plugin-nextjs"],
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+  ],
 }
