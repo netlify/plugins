@@ -1051,5 +1051,13 @@
     "repo": "https://github.com/jclusso/strapi-plugin-netlify-deployments#readme",
     "version": "2.0.1",
     "docs": "https://market.strapi.io/plugins/strapi-plugin-netlify-deployments"
+  },
+  {
+    "author": "Integrallis",
+    "description": "Audit built HTML for 280+ technical SEO & AI-crawler checks. Fails Netlify deploys on regressions when the failOn input is set.",
+    "name": "RankCLI SEO Gate",
+    "package": "netlify-plugin-rankcli",
+    "repo": "https://github.com/integrallis/rankcli",
+    "version": "0.1.0"
   }
 ]
